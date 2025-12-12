@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> 💻Coding Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>💻 Coding Platform</h1>
+  <div class="problem-list">
+    {% for p in problems %}
+    <div class="problem-card">
+      <h2><a href="/problem/{{ p.id }}">{{ p.title }}</a></h2>
+      <p>Difficulty: <span class="{{ p.difficulty|lower }}">{{ p.difficulty }}</span></p>
+      <a href="{{ p.youtube }}" target="_blank">🎥 YouTube Reference</a>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

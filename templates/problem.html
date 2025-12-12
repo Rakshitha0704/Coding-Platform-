@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ problem.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <h2>{{ problem.title }}</h2>
+      <p><b>Difficulty:</b> <span class="{{ problem.difficulty|lower }}">{{ problem.difficulty }}</span></p>
+      <p>{{ problem.description }}</p>
+      <pre><b>Example Input:</b> {{ problem.example_input }}</pre>
+      <pre><b>Example Output:</b> {{ problem.example_output }}</pre>
+      <a href="{{ problem.youtube }}" target="_blank">🎥 YouTube Reference</a>
+    </div>
+
+    <div class="right">
+      <div id="editor">def {{ problem.function_name }}(input_data):\n    # Write your code here\n    pass</div>
+      <button onclick="submitCode({{ problem.id }})">Submit</button>
+      <p id="result"></p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='editor.js') }}"></script>
+</body>
+</html>
